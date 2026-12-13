@@ -101,7 +101,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../L04/Overview.html">Lecture overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../L04/intro.html">Porous Flow - Submarine Hydrothermal Systems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../L04/FirstCase.html">Hydrothermal convection test case</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../L04/Exercise.html">Excercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L04/Exercise.html">Exercises</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Lecture 5</span></p>
 <ul>
@@ -237,7 +237,7 @@ cp<span class="w"> </span>-r<span class="w"> </span>/home/openfoam/hydrothermalf
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>find<span class="w"> </span><span class="nv">$HOME</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"setFieldsDict"</span>
 </pre></div>
 </div>
-<p>Now that we have the setFieldsDict, we need to modify it. Do you remember <a class="reference internal" href="../L04/Exercise.html#l03-properties"><span class="std std-ref">Assign properties</span></a> part the two-layered convection <a class="reference internal" href="../L03/Exercise.html#l03-exercise"><span class="std std-ref">Exercises</span></a> in lecture 3? There we used the boxToCell function within <code class="code docutils literal notranslate"><span class="pre">setFieldsDict</span></code> as an alternative way of making a layerd permeability structure. Now we can do the same here, just that we need several boxes.</p>
+<p>Now that we have the setFieldsDict, we need to modify it. Do you remember <span class="xref std std-ref">L03_properties</span> part the two-layered convection <a class="reference internal" href="../L03/Exercise.html#l03-exercise"><span class="std std-ref">Exercises</span></a> in lecture 3? There we used the boxToCell function within <code class="code docutils literal notranslate"><span class="pre">setFieldsDict</span></code> as an alternative way of making a layerd permeability structure. Now we can do the same here, just that we need several boxes.</p>
 <p>This is how the code snippit looked like in lecture 3; take it as a starting point!</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regions
 <span class="o">(</span>

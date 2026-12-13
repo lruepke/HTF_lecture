@@ -2,16 +2,26 @@
 
 .. _L04_Exercise:
 
-Excercises
-==========
-In this exercise we will investigate how permeability contrast affect hydrothermal flow and vent temperatures. We will first modify the Regular2DBox case to have constant temperature boundary condition and afterwards add a second layer to our mesh, so that we can explore permeability constrasts.
+Exercises
+=========
+In this exercise we will investigate how permeability contrasts affect hydrothermal flow and vent temperatures. We will first modify the Regular2DBox case to have a constant temperature boundary condition at the bottom, and afterwards add a second layer to our mesh, so that we can explore permeability contrasts.
 
 Constant temperature 1-layer system
 -----------------------------------
 .. admonition:: What's needed for the constant temperature case?
 
-    - make a copy of the case directory
-    - change the temperature boundary condition.
+    - make a copy of the case directory, e.g. :code:`cp -r Regular2DBox Regular2DBox_constT`
+    - change the temperature boundary condition at the bottom to a constant temperature of 600 °C. Replace the whole :code:`codedFixedValue` entry with:
+
+      .. code-block:: foam
+
+          bottom
+          {
+              type            fixedValue;
+              value           uniform 873.15;
+          }
+
+    - run the case (about 5 minutes) and look at the results in ParaView. How do the plumes form, and how does the flow pattern change with time? Compare it with the Gaussian-shaped heat source.
 
 .. figure:: /_figures/RegularBox2D_constantT.*
    :align: center
@@ -26,15 +36,15 @@ Now we will explore permeability contrasts!
 .. admonition:: What's needed for the two-layer case?
 
     - make a copy of the 1-layer case directory
-    - change the mesh to have two layers
-    - assign different permeabilities to the two layers
-    - change the bottom boundary conditions to constant temperature (1000 °C)
+    - change the mesh to have two layers, each 500 m thick: a lower layer from 3000 m to 2500 m depth and an upper layer from 2500 m to 2000 m depth
+    - assign different permeabilities to the two layers: 10\ :sup:`-14` m\ :sup:`2` in the lower and 10\ :sup:`-13` m\ :sup:`2` in the upper layer
+    - change the bottom temperature to 1000 °C
 
 
 Change the mesh
 ^^^^^^^^^^^^^^^
 
-Remember how the vertice counting is done! If you don't, check the info box. 
+Remember how the vertex numbering is done! If you don't, check the info box.
 
 .. figure:: /_figures/exercise_2layer.*
    :align: center
@@ -42,7 +52,9 @@ Remember how the vertice counting is done! If you don't, check the info box.
 
    Starting point for the two layer system.
 
-The easiest way is start with the blockMeshDict file of the 1-layer case and then add a second layer on top. A good way of getting this right, is to draw the node numbering and then add the vertices to the blockMeshDict file. Notice how we give labels layer_bot and layer_top to the two blocks.
+The easiest way is to start with the blockMeshDict file of the 1-layer case and then add a second layer on top. A good way of getting this right is to draw the box with the vertex numbers on paper and then add the vertices to the blockMeshDict file. You need four additional vertices (8 to 11) for the top layer. Notice how we give the names :code:`layer_bot` and :code:`layer_top` to the two blocks; these names become cell zones, which we use below to assign the permeabilities. Use 25 cells in the vertical direction for each layer (not 15 and 25 as in the figure), so that all cells have the same size (20 m × 20 m).
+
+Then update the patches in the :code:`boundary` section: :code:`left`, :code:`right` and :code:`frontAndBack` now consist of faces from both blocks, and :code:`top` is the top face of the upper block. Run :code:`blockMesh` and :code:`checkMesh`, and look at the mesh in ParaView before you continue.
 
 .. admonition:: Order of vertices
 
@@ -60,19 +72,19 @@ The easiest way is start with the blockMeshDict file of the 1-layer case and the
     * vertex 4 is found by moving from vertex 0 in the z direction
     * vertices 5,6 and 7 are similarly found by moving in the z direction from vertices 1,2 and 3 respectively.
 
-Next boundary patches are defined and labeled in the blockMeshDict. Also here care must be take to provide the vertices in a consistent order (right-hand coordinate system). Two easy ways to remember this is to:
+Next, boundary patches are defined and labeled in the blockMeshDict. Also here care must be taken to provide the vertices in a consistent order (right-hand coordinate system). Two easy ways to remember this are:
 
     * apply the right-hand rule, which means if the thumb of your right hand points to the outside of a face, the numbering has to follow your fingers.
 
     * or, looking onto a face and starting from any vertex, the numbering has to be counter-clockwise.
 
 
-.. _L03_properties:
+.. _L04_properties:
 
 Assign properties
 ^^^^^^^^^^^^^^^^^
 
-Next we need to set the permeability for the different zones. This can be achieved with :code:`setFields` tool. The :code:`setFields` tool requires a dictionary file :code:`setFieldsDict` that tells it what to do. This file resides in the system folder. Here is a possible listing, just copy it and save it to your system folder.
+Next we need to set the permeability for the different zones. This can be achieved with the :code:`setFields` tool. The :code:`setFields` tool requires a dictionary file :code:`setFieldsDict` that tells it what to do. This file resides in the system folder. Here is a possible listing, just copy it and save it as :code:`system/setFieldsDict`. All cells first get the default value, and then the cells in the region get the value of the upper layer.
 
 .. tab:: zoneToCell 
 
@@ -109,7 +121,7 @@ Next we need to set the permeability for the different zones. This can be achiev
         (
             zoneToCell
             {
-                name "layer_top";
+                zone layer_top;
                 fieldValues
                 (
                     volScalarFieldValue permeability 1e-13
@@ -154,7 +166,7 @@ Next we need to set the permeability for the different zones. This can be achiev
         (
             boxToCell
             {
-                box (0 -500 0) (1000 0 1); //(xmin,ymin,zmin) (xmax,ymax,zmax)
+                box (0 -2500 0) (2000 -2000 100); //(xmin,ymin,zmin) (xmax,ymax,zmax)
                 fieldValues
                 (
                     volScalarFieldValue permeability 1e-13
@@ -168,15 +180,21 @@ Next we need to set the permeability for the different zones. This can be achiev
 
 .. tip::
 
-    Alternately, one can also set permeability of two layers by using :code:`boxToCell` based on one layer mesh (see :numref:`lst:2dbox:boxToCell`), which is similar to :code:`zoneToCell` shown in :numref:`lst:2dbox:setfdict`.
+    Alternatively, you can set the permeability of the two layers with :code:`boxToCell` (see :numref:`lst:2dbox:boxToCell`). It selects all cells whose centres lie inside the box, so it also works on a mesh with only one block and no cell zones.
 
 Run the case
 ^^^^^^^^^^^^^^^^^
-Now we are using the :code:`setFields` utility to set the permeability. Therefore we need to change the :code:`run.sh` script to also include the setFields command.
+Now we are using the :code:`setFields` utility to set the permeability. :code:`setFields` overwrites the file :code:`0/permeability` with one value per cell. To keep the original file, rename it first:
+
+.. code-block:: bash
+
+    mv 0/permeability 0/permeability.orig
+
+Then change the :code:`run.sh` script, so that it copies the original file back and runs :code:`setFields` before the solver:
 
 .. code-block:: bash 
     :linenos:
-    :emphasize-lines: 0
+    :emphasize-lines: 11-12
     :name: lst:2dbox:setrun
     :caption: Modified run.sh file that also includes the setFields command.
 
@@ -195,8 +213,10 @@ Now we are using the :code:`setFields` utility to set the permeability. Therefor
     runApplication $application
 
 
+Run the case with :code:`./run.sh` and open it in ParaView. The run takes about 8 to 10 minutes, because the hotter fluid flows faster and the time step becomes smaller. Compare the vent temperatures with those of the 1-layer case.
+
 .. tip::
-    Notice that we have also included the statement :code:`cp 0/permeability.orig 0/permeability` into the :code:`run.sh` script. The :code:`setFields` command writes mesh-dependent information into the :code:`permeability` file, which causes problems when we want to change the mesh. Compare the :code:`permeability` file before and after running the :code:`setFields` command. To preserve the original file, it is a good idea to name the original file :code:`permeability.orig` and only edit that one. When :code:`run.sh` is executed, this file is then copied to :code:`permeability` and mesh-dependent information is added to this file when :code:`setFields` is executed.
+    Why the extra copy? :code:`setFields` writes one value per cell into :code:`0/permeability`, so this file only fits the mesh it was made for. If you later change the mesh, the old file no longer fits and the case breaks. Compare :code:`0/permeability.orig` and :code:`0/permeability` after running :code:`setFields`. Always edit :code:`permeability.orig`; :code:`run.sh` makes a fresh copy every time.
 
 .. only:: html
 

@@ -106,7 +106,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="FirstCase.html">Hydrothermal convection test case</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Exercise.html">Excercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Exercise.html">Exercises</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Lecture 5</span></p>
 <ul>
@@ -194,8 +194,8 @@
 <h1>Porous Flow - Submarine Hydrothermal Systems<a class="headerlink" href="#porous-flow-submarine-hydrothermal-systems" title="Link to this heading"></a></h1>
 <section id="theoretical-background">
 <h2>Theoretical background<a class="headerlink" href="#theoretical-background" title="Link to this heading"></a></h2>
-<p>In the last lecture, we had made Navier-Stokes simulations on the pore-scale, which resolved the full dynamics of fluid flow. As we have already learned, in porous media studies flow is often approximated by Darcy’s, in which flow is proportional to the pressure gradient. The invovled constants are viscosity and permeability.</p>
-<p>During this lecture we will study single-phase hydrothermal flow in submarine hydrothermal systems. The respective solver is named <code class="code docutils literal notranslate"><span class="pre">HydrothermalSinglePhaseDarcyFoam</span></code>. The hydrothermal fluid flow is governed by Darcy’s law (Eqn. <a class="reference internal" href="#equation-eq-darcy-l04">equation (31)</a>),
+<p>In the last lecture, we made Navier-Stokes simulations on the pore scale, which resolved the full dynamics of fluid flow. As we have already learned, flow in porous media is usually described by Darcy’s law, in which the flow rate is proportional to the pressure gradient. The constants involved are the fluid viscosity and the permeability of the rock.</p>
+<p>During this lecture we will study single-phase hydrothermal flow in submarine hydrothermal systems. The solver is called <code class="code docutils literal notranslate"><span class="pre">HTFoam</span></code>. The hydrothermal fluid flow is governed by Darcy’s law (Eqn. <a class="reference internal" href="#equation-eq-darcy-l04">equation (31)</a>),
 mass continuity (Eqn. <a class="reference internal" href="#equation-eq-conti-l04">equation (32)</a>) and energy conservation (Eqn. <a class="reference internal" href="#equation-eq-temperature">equation (37)</a>) equations shown below,</p>
 <div class="math notranslate nohighlight" id="equation-eq-darcy-l04">
 <span class="eqno">(31)<a class="headerlink" href="#equation-eq-darcy-l04" title="Link to this equation"></a></span>\[\vec{U} = - \frac{k}{\mu_f} (\nabla p -\rho \vec{g})\]</div>
@@ -215,7 +215,7 @@ mass continuity (Eqn. <a class="reference internal" href="#equation-eq-conti-l04
 </section>
 <section id="implementation">
 <h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
-<p>The details of the OpenFoam implementation can be found in the <a class="reference external" href="https://gitlab.com/gmdpapers/hydrothermalfoam">HydrothermalFoam</a> documentation. Here we only show a brief summary. <a class="reference internal" href="#fig-htf-solution"><span class="std std-numref">Fig. 20</span></a> shows how the energy equation is solved within the OpenFoam framework.</p>
+<p>The details of the OpenFOAM implementation can be found in the <a class="reference external" href="https://gitlab.com/gmdpapers/hydrothermalfoam">HydrothermalFoam</a> documentation. Here we only show a brief summary. <a class="reference internal" href="#fig-htf-solution"><span class="std std-numref">Fig. 20</span></a> shows how the energy equation is solved within the OpenFOAM framework.</p>
 <figure class="align-center" id="fig-htf-solution">
 <img alt="../../_images/solution_algorithm.svg" src="../../_images/solution_algorithm.svg" />
 <figcaption>
@@ -225,7 +225,7 @@ mass continuity (Eqn. <a class="reference internal" href="#equation-eq-conti-l04
 </section>
 <section id="equation-of-state">
 <h2>Equation-of-state<a class="headerlink" href="#equation-of-state" title="Link to this heading"></a></h2>
-<p>The fluid properties like density, viscosity, specific heat are determined from the equation-of-state of pure water. <a class="reference internal" href="#fig-phase-diagram"><span class="std std-numref">Fig. 21</span></a> shows the phase diagram of pure water. At sub-critical conditions (P&lt; 22 MPa), the boiling curve divides the regions of liquid water and water vapor. At super-critical conditions, there is a gradual transition from a liquid-like to a vapor-like fluid phase. <a class="reference external" href="https://gitlab.com/gmdpapers/hydrothermalfoam">HydrothermalFoam</a> is a single phaes code and can only be used in regions, where a single fluid phase is present, i.e. under pure liquid water, water vapor, or supercritical conditions; boiling cannot be resolved. As we will find out later, the thermodynamic properties of water have first order control on flow dynamics and upflow temperatures in submarine hydrothermal systems.</p>
+<p>The fluid properties like density, viscosity, specific heat are determined from the equation-of-state of pure water. <a class="reference internal" href="#fig-phase-diagram"><span class="std std-numref">Fig. 21</span></a> shows the phase diagram of pure water. At sub-critical conditions (P&lt; 22 MPa), the boiling curve divides the regions of liquid water and water vapor. At super-critical conditions, there is a gradual transition from a liquid-like to a vapor-like fluid phase. <a class="reference external" href="https://gitlab.com/gmdpapers/hydrothermalfoam">HydrothermalFoam</a> is a single-phase code and can only be used in regions, where a single fluid phase is present, i.e. under pure liquid water, water vapor, or supercritical conditions; boiling cannot be resolved. As we will find out later, the thermodynamic properties of water have first order control on flow dynamics and upflow temperatures in submarine hydrothermal systems.</p>
 <figure class="align-center" id="fig-phase-diagram">
 <img alt="../../_images/PhaseDiagram.svg" src="../../_images/PhaseDiagram.svg" />
 <figcaption>

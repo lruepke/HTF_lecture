@@ -5,7 +5,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Excercises &mdash; HydrothermalFoam Lecture  documentation</title>
+  <title>Exercises &mdash; HydrothermalFoam Lecture  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d8a2add5" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
@@ -101,7 +101,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Overview.html">Lecture overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro.html">Porous Flow - Submarine Hydrothermal Systems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="FirstCase.html">Hydrothermal convection test case</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Excercises</a><ul>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Exercises</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#constant-temperature-1-layer-system">Constant temperature 1-layer system</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#constant-temperature-2-layer-system">Constant temperature 2-layer system</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#change-the-mesh">Change the mesh</a></li>
@@ -184,7 +184,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Excercises</li>
+      <li class="breadcrumb-item active">Exercises</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/lruepke/HTF_lecture/blob/main/Winter2026/source/lectures/L04/Exercise.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -194,16 +194,25 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="excercises">
-<span id="l04-exercise"></span><h1>Excercises<a class="headerlink" href="#excercises" title="Link to this heading"></a></h1>
-<p>In this exercise we will investigate how permeability contrast affect hydrothermal flow and vent temperatures. We will first modify the Regular2DBox case to have constant temperature boundary condition and afterwards add a second layer to our mesh, so that we can explore permeability constrasts.</p>
+  <section id="exercises">
+<span id="l04-exercise"></span><h1>Exercises<a class="headerlink" href="#exercises" title="Link to this heading"></a></h1>
+<p>In this exercise we will investigate how permeability contrasts affect hydrothermal flow and vent temperatures. We will first modify the Regular2DBox case to have a constant temperature boundary condition at the bottom, and afterwards add a second layer to our mesh, so that we can explore permeability contrasts.</p>
 <section id="constant-temperature-1-layer-system">
 <h2>Constant temperature 1-layer system<a class="headerlink" href="#constant-temperature-1-layer-system" title="Link to this heading"></a></h2>
 <div class="admonition-what-s-needed-for-the-constant-temperature-case admonition">
 <p class="admonition-title">What’s needed for the constant temperature case?</p>
-<ul class="simple">
-<li><p>make a copy of the case directory</p></li>
-<li><p>change the temperature boundary condition.</p></li>
+<ul>
+<li><p>make a copy of the case directory, e.g. <code class="code docutils literal notranslate"><span class="pre">cp</span> <span class="pre">-r</span> <span class="pre">Regular2DBox</span> <span class="pre">Regular2DBox_constT</span></code></p></li>
+<li><p>change the temperature boundary condition at the bottom to a constant temperature of 600 °C. Replace the whole <code class="code docutils literal notranslate"><span class="pre">codedFixedValue</span></code> entry with:</p>
+<div class="highlight-foam notranslate"><div class="highlight"><pre><span></span><span class="n">bottom</span>
+<span class="p">{</span>
+    <span class="kt">type</span>            <span class="k">fixedValue</span><span class="p">;</span>
+    <span class="kt">value</span>           <span class="k">uniform</span> <span class="mf">873.15</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>run the case (about 5 minutes) and look at the results in ParaView. How do the plumes form, and how does the flow pattern change with time? Compare it with the Gaussian-shaped heat source.</p></li>
 </ul>
 </div>
 <figure class="align-center" id="fig-regularbox2d-constantt-fig">
@@ -220,21 +229,22 @@
 <p class="admonition-title">What’s needed for the two-layer case?</p>
 <ul class="simple">
 <li><p>make a copy of the 1-layer case directory</p></li>
-<li><p>change the mesh to have two layers</p></li>
-<li><p>assign different permeabilities to the two layers</p></li>
-<li><p>change the bottom boundary conditions to constant temperature (1000 °C)</p></li>
+<li><p>change the mesh to have two layers, each 500 m thick: a lower layer from 3000 m to 2500 m depth and an upper layer from 2500 m to 2000 m depth</p></li>
+<li><p>assign different permeabilities to the two layers: 10<sup>-14</sup> m<sup>2</sup> in the lower and 10<sup>-13</sup> m<sup>2</sup> in the upper layer</p></li>
+<li><p>change the bottom temperature to 1000 °C</p></li>
 </ul>
 </div>
 <section id="change-the-mesh">
 <h3>Change the mesh<a class="headerlink" href="#change-the-mesh" title="Link to this heading"></a></h3>
-<p>Remember how the vertice counting is done! If you don’t, check the info box.</p>
+<p>Remember how the vertex numbering is done! If you don’t, check the info box.</p>
 <figure class="align-center" id="fig-exercise-2layer-fig">
 <img alt="../../_images/exercise_2layer.png" src="../../_images/exercise_2layer.png" />
 <figcaption>
 <p><span class="caption-number">Fig. 24 </span><span class="caption-text">Starting point for the two layer system.</span><a class="headerlink" href="#fig-exercise-2layer-fig" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>The easiest way is start with the blockMeshDict file of the 1-layer case and then add a second layer on top. A good way of getting this right, is to draw the node numbering and then add the vertices to the blockMeshDict file. Notice how we give labels layer_bot and layer_top to the two blocks.</p>
+<p>The easiest way is to start with the blockMeshDict file of the 1-layer case and then add a second layer on top. A good way of getting this right is to draw the box with the vertex numbers on paper and then add the vertices to the blockMeshDict file. You need four additional vertices (8 to 11) for the top layer. Notice how we give the names <code class="code docutils literal notranslate"><span class="pre">layer_bot</span></code> and <code class="code docutils literal notranslate"><span class="pre">layer_top</span></code> to the two blocks; these names become cell zones, which we use below to assign the permeabilities. Use 25 cells in the vertical direction for each layer (not 15 and 25 as in the figure), so that all cells have the same size (20 m × 20 m).</p>
+<p>Then update the patches in the <code class="code docutils literal notranslate"><span class="pre">boundary</span></code> section: <code class="code docutils literal notranslate"><span class="pre">left</span></code>, <code class="code docutils literal notranslate"><span class="pre">right</span></code> and <code class="code docutils literal notranslate"><span class="pre">frontAndBack</span></code> now consist of faces from both blocks, and <code class="code docutils literal notranslate"><span class="pre">top</span></code> is the top face of the upper block. Run <code class="code docutils literal notranslate"><span class="pre">blockMesh</span></code> and <code class="code docutils literal notranslate"><span class="pre">checkMesh</span></code>, and look at the mesh in ParaView before you continue.</p>
 <div class="admonition-order-of-vertices admonition">
 <p class="admonition-title">Order of vertices</p>
 <figure class="align-center" id="fig-vertices-order-fig">
@@ -250,7 +260,7 @@
 <li><p>vertices 5,6 and 7 are similarly found by moving in the z direction from vertices 1,2 and 3 respectively.</p></li>
 </ul>
 </div>
-<p>Next boundary patches are defined and labeled in the blockMeshDict. Also here care must be take to provide the vertices in a consistent order (right-hand coordinate system). Two easy ways to remember this is to:</p>
+<p>Next, boundary patches are defined and labeled in the blockMeshDict. Also here care must be taken to provide the vertices in a consistent order (right-hand coordinate system). Two easy ways to remember this are:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>apply the right-hand rule, which means if the thumb of your right hand points to the outside of a face, the numbering has to follow your fingers.</p></li>
@@ -259,8 +269,8 @@
 </div></blockquote>
 </section>
 <section id="assign-properties">
-<span id="l03-properties"></span><h3>Assign properties<a class="headerlink" href="#assign-properties" title="Link to this heading"></a></h3>
-<p>Next we need to set the permeability for the different zones. This can be achieved with <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> tool. The <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> tool requires a dictionary file <code class="code docutils literal notranslate"><span class="pre">setFieldsDict</span></code> that tells it what to do. This file resides in the system folder. Here is a possible listing, just copy it and save it to your system folder.</p>
+<span id="l04-properties"></span><h3>Assign properties<a class="headerlink" href="#assign-properties" title="Link to this heading"></a></h3>
+<p>Next we need to set the permeability for the different zones. This can be achieved with the <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> tool. The <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> tool requires a dictionary file <code class="code docutils literal notranslate"><span class="pre">setFieldsDict</span></code> that tells it what to do. This file resides in the system folder. Here is a possible listing, just copy it and save it as <code class="code docutils literal notranslate"><span class="pre">system/setFieldsDict</span></code>. All cells first get the default value, and then the cells in the region get the value of the upper layer.</p>
 <div class="tab-set docutils container">
 <input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio"><label class="tab-label" for="tab-set--0-input--1">zoneToCell</label><div class="tab-content docutils container">
 <div class="literal-block-wrapper docutils container" id="lst-2dbox-setfdict">
@@ -292,7 +302,7 @@
 </span><span class="hll"><span class="linenos">25</span><span class="p">(</span>
 </span><span class="hll"><span class="linenos">26</span>    <span class="k">zoneToCell</span>
 </span><span class="hll"><span class="linenos">27</span>    <span class="p">{</span>
-</span><span class="hll"><span class="linenos">28</span>        <span class="n">name</span> <span class="s">"layer_top"</span><span class="p">;</span>
+</span><span class="hll"><span class="linenos">28</span>        <span class="n">zone</span> <span class="n">layer_top</span><span class="p">;</span>
 </span><span class="hll"><span class="linenos">29</span>        <span class="k">fieldValues</span>
 </span><span class="hll"><span class="linenos">30</span>        <span class="p">(</span>
 </span><span class="hll"><span class="linenos">31</span>            <span class="n">volScalarFieldValue</span> <span class="n">permeability</span> <span class="mf">1e-13</span>
@@ -335,7 +345,7 @@
 </span><span class="hll"><span class="linenos">25</span><span class="p">(</span>
 </span><span class="hll"><span class="linenos">26</span>    <span class="n">boxToCell</span>
 </span><span class="hll"><span class="linenos">27</span>    <span class="p">{</span>
-</span><span class="hll"><span class="linenos">28</span>        <span class="n">box</span> <span class="p">(</span><span class="mi">0</span> <span class="o">-</span><span class="mi">500</span> <span class="mi">0</span><span class="p">)</span> <span class="p">(</span><span class="mi">1000</span> <span class="mi">0</span> <span class="mi">1</span><span class="p">);</span> <span class="c1">//(xmin,ymin,zmin) (xmax,ymax,zmax)</span>
+</span><span class="hll"><span class="linenos">28</span>        <span class="n">box</span> <span class="p">(</span><span class="mi">0</span> <span class="o">-</span><span class="mi">2500</span> <span class="mi">0</span><span class="p">)</span> <span class="p">(</span><span class="mi">2000</span> <span class="o">-</span><span class="mi">2000</span> <span class="mi">100</span><span class="p">);</span> <span class="c1">//(xmin,ymin,zmin) (xmax,ymax,zmax)</span>
 </span><span class="hll"><span class="linenos">29</span>        <span class="k">fieldValues</span>
 </span><span class="hll"><span class="linenos">30</span>        <span class="p">(</span>
 </span><span class="hll"><span class="linenos">31</span>            <span class="n">volScalarFieldValue</span> <span class="n">permeability</span> <span class="mf">1e-13</span>
@@ -351,12 +361,16 @@
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Alternately, one can also set permeability of two layers by using <code class="code docutils literal notranslate"><span class="pre">boxToCell</span></code> based on one layer mesh (see <a class="reference internal" href="#lst-2dbox-boxtocell"><span class="std std-numref">Listing 26</span></a>), which is similar to <code class="code docutils literal notranslate"><span class="pre">zoneToCell</span></code> shown in <a class="reference internal" href="#lst-2dbox-setfdict"><span class="std std-numref">Listing 25</span></a>.</p>
+<p>Alternatively, you can set the permeability of the two layers with <code class="code docutils literal notranslate"><span class="pre">boxToCell</span></code> (see <a class="reference internal" href="#lst-2dbox-boxtocell"><span class="std std-numref">Listing 26</span></a>). It selects all cells whose centres lie inside the box, so it also works on a mesh with only one block and no cell zones.</p>
 </div>
 </section>
 <section id="run-the-case">
 <h3>Run the case<a class="headerlink" href="#run-the-case" title="Link to this heading"></a></h3>
-<p>Now we are using the <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> utility to set the permeability. Therefore we need to change the <code class="code docutils literal notranslate"><span class="pre">run.sh</span></code> script to also include the setFields command.</p>
+<p>Now we are using the <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> utility to set the permeability. <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> overwrites the file <code class="code docutils literal notranslate"><span class="pre">0/permeability</span></code> with one value per cell. To keep the original file, rename it first:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mv<span class="w"> </span><span class="m">0</span>/permeability<span class="w"> </span><span class="m">0</span>/permeability.orig
+</pre></div>
+</div>
+<p>Then change the <code class="code docutils literal notranslate"><span class="pre">run.sh</span></code> script, so that it copies the original file back and runs <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> before the solver:</p>
 <div class="literal-block-wrapper docutils container" id="lst-2dbox-setrun">
 <div class="code-block-caption"><span class="caption-number">Listing 27 </span><span class="caption-text">Modified run.sh file that also includes the setFields command.</span><a class="headerlink" href="#lst-2dbox-setrun" title="Link to this code"></a></div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="ch">#!/bin/sh</span>
@@ -369,15 +383,16 @@
 <span class="linenos"> 8</span>
 <span class="linenos"> 9</span>./clean.sh
 <span class="linenos">10</span>runApplication<span class="w"> </span>blockMesh
-<span class="linenos">11</span>cp<span class="w"> </span><span class="m">0</span>/permeability.orig<span class="w"> </span><span class="m">0</span>/permeability
-<span class="linenos">12</span>runApplication<span class="w"> </span>setFields
-<span class="linenos">13</span>runApplication<span class="w"> </span><span class="nv">$application</span>
+<span class="hll"><span class="linenos">11</span>cp<span class="w"> </span><span class="m">0</span>/permeability.orig<span class="w"> </span><span class="m">0</span>/permeability
+</span><span class="hll"><span class="linenos">12</span>runApplication<span class="w"> </span>setFields
+</span><span class="linenos">13</span>runApplication<span class="w"> </span><span class="nv">$application</span>
 </pre></div>
 </div>
 </div>
+<p>Run the case with <code class="code docutils literal notranslate"><span class="pre">./run.sh</span></code> and open it in ParaView. The run takes about 8 to 10 minutes, because the hotter fluid flows faster and the time step becomes smaller. Compare the vent temperatures with those of the 1-layer case.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Notice that we have also included the statement <code class="code docutils literal notranslate"><span class="pre">cp</span> <span class="pre">0/permeability.orig</span> <span class="pre">0/permeability</span></code> into the <code class="code docutils literal notranslate"><span class="pre">run.sh</span></code> script. The <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> command writes mesh-dependent information into the <code class="code docutils literal notranslate"><span class="pre">permeability</span></code> file, which causes problems when we want to change the mesh. Compare the <code class="code docutils literal notranslate"><span class="pre">permeability</span></code> file before and after running the <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> command. To preserve the original file, it is a good idea to name the original file <code class="code docutils literal notranslate"><span class="pre">permeability.orig</span></code> and only edit that one. When <code class="code docutils literal notranslate"><span class="pre">run.sh</span></code> is executed, this file is then copied to <code class="code docutils literal notranslate"><span class="pre">permeability</span></code> and mesh-dependent information is added to this file when <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> is executed.</p>
+<p>Why the extra copy? <code class="code docutils literal notranslate"><span class="pre">setFields</span></code> writes one value per cell into <code class="code docutils literal notranslate"><span class="pre">0/permeability</span></code>, so this file only fits the mesh it was made for. If you later change the mesh, the old file no longer fits and the case breaks. Compare <code class="code docutils literal notranslate"><span class="pre">0/permeability.orig</span></code> and <code class="code docutils literal notranslate"><span class="pre">0/permeability</span></code> after running <code class="code docutils literal notranslate"><span class="pre">setFields</span></code>. Always edit <code class="code docutils literal notranslate"><span class="pre">permeability.orig</span></code>; <code class="code docutils literal notranslate"><span class="pre">run.sh</span></code> makes a fresh copy every time.</p>
 </div>
 <p>Results of the two layer model. The highly permeable upper layer results in cold fluid entrainment and cooling due to mixing.</p>
 <video width=100% autoplay muted controls loop>
