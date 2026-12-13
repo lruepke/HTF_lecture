@@ -111,8 +111,8 @@ html_context = {
             
         ),
         (
-            '<i class="fa fa-gitlab fa-fw"></i> HydrothermalFoam',
-            "https://www.hydrothermalfoam.info",
+            '<i class="fa fa-github fa-fw"></i> HydrothermalFoam',
+            "https://github.com/lruepke/HydrothermalFoam",
         ),
         (
             '<i class="fa fa-github fa-fw"></i> OpenFOAM',
