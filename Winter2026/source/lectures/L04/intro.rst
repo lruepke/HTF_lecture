@@ -6,9 +6,9 @@ Porous Flow - Submarine Hydrothermal Systems
 Theoretical background
 -------------------------------------
 
-In the last lecture, we had made Navier-Stokes simulations on the pore-scale, which resolved the full dynamics of fluid flow. As we have already learned, in porous media studies flow is often approximated by Darcy's, in which flow is proportional to the pressure gradient. The invovled constants are viscosity and permeability. 
+In the last lecture, we made Navier-Stokes simulations on the pore scale, which resolved the full dynamics of fluid flow. As we have already learned, flow in porous media is usually described by Darcy's law, in which the flow rate is proportional to the pressure gradient. The constants involved are the fluid viscosity and the permeability of the rock.
 
-During this lecture we will study single-phase hydrothermal flow in submarine hydrothermal systems. The respective solver is named :code:`HydrothermalSinglePhaseDarcyFoam`. The hydrothermal fluid flow is governed by Darcy's law (Eqn. :eq:`eq:darcy_l04`), 
+During this lecture we will study single-phase hydrothermal flow in submarine hydrothermal systems. The solver is called :code:`HTFoam`. The hydrothermal fluid flow is governed by Darcy's law (Eqn. :eq:`eq:darcy_l04`), 
 mass continuity (Eqn. :eq:`eq:conti_l04`) and energy conservation (Eqn. :eq:`eq:temperature`) equations shown below, 
 
 .. math::
@@ -50,7 +50,7 @@ where the pressure equation :eq:`eq:pressure` is derived from continuity equatio
 
 Implementation
 --------------
-The details of the OpenFoam implementation can be found in the |foam| documentation. Here we only show a brief summary. :numref:`fig:htf_solution` shows how the energy equation is solved within the OpenFoam framework.
+The details of the OpenFOAM implementation can be found in the |foam| documentation. Here we only show a brief summary. :numref:`fig:htf_solution` shows how the energy equation is solved within the OpenFOAM framework.
 
 
 .. figure:: /_figures/solution_algorithm.* 
@@ -61,7 +61,7 @@ The details of the OpenFoam implementation can be found in the |foam| documentat
 
 Equation-of-state
 -----------------
-The fluid properties like density, viscosity, specific heat are determined from the equation-of-state of pure water. :numref:`fig:phase_diagram` shows the phase diagram of pure water. At sub-critical conditions (P< 22 MPa), the boiling curve divides the regions of liquid water and water vapor. At super-critical conditions, there is a gradual transition from a liquid-like to a vapor-like fluid phase. |foam| is a single phaes code and can only be used in regions, where a single fluid phase is present, i.e. under pure liquid water, water vapor, or supercritical conditions; boiling cannot be resolved. As we will find out later, the thermodynamic properties of water have first order control on flow dynamics and upflow temperatures in submarine hydrothermal systems. 
+The fluid properties like density, viscosity, specific heat are determined from the equation-of-state of pure water. :numref:`fig:phase_diagram` shows the phase diagram of pure water. At sub-critical conditions (P< 22 MPa), the boiling curve divides the regions of liquid water and water vapor. At super-critical conditions, there is a gradual transition from a liquid-like to a vapor-like fluid phase. |foam| is a single-phase code and can only be used in regions, where a single fluid phase is present, i.e. under pure liquid water, water vapor, or supercritical conditions; boiling cannot be resolved. As we will find out later, the thermodynamic properties of water have first order control on flow dynamics and upflow temperatures in submarine hydrothermal systems. 
 
 
 .. figure:: /_figures/PhaseDiagram.*
